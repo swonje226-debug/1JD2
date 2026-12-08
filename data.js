@@ -113,31 +113,11 @@ window.PLACES = [
     desc: '제철 생과일 파르페가 대표인 디저트 카페. 월요일 휴무, 11:00~20:00 (방문 전 확인).',
     menu: '생과일 파르페', tags: ['디저트', '파르페'],
     a: [9, 5, 8, 4, 7, 3] },
-  { id: 'dossi', name: '도씨부부', cat: 'cafe', area: '용학로(수성구)',
-    addr: '대구 수성구 용학로 106-5', lat: 35.8310, lng: 128.6590, approx: true,
-    desc: '아이와 함께 가기 좋은 대형 카페로 소개됩니다. 주차가 넉넉한 편인 대형 카페 유형입니다.',
-    menu: '커피, 디저트', tags: ['대형카페', '가족'],
-    a: [7, 5, 9, 6, 8, 5] },
   { id: 'pocket', name: '카페 포켓', cat: 'cafe', area: '수성못(수성구)',
     addr: '대구 수성구 수성못 인근', lat: 35.8280, lng: 128.6170, approx: true,
     desc: '수성못 인근의 터줏대감 카페. 도시적이고 편안한 인테리어로 알려져 있습니다.',
     menu: '커피', tags: ['수성못', '감성'],
     a: [8, 6, 7, 5, 5, 4] },
-  { id: 'annoying', name: '어노잉', cat: 'cafe', area: '동성로(중구)',
-    addr: '대구 중구 동성로 일대', lat: 35.8685, lng: 128.5945, approx: true,
-    desc: '동성로의 크림라떼 카페로 후기에 언급됩니다. 쇼핑 중 들르기 좋습니다.',
-    menu: '크림라떼', tags: ['동성로', '젊은층'],
-    a: [9, 6, 6, 3, 3, 2] },
-  { id: 'lit', name: 'LIT', cat: 'cafe', area: '삼덕동(중구)',
-    addr: '대구 중구 삼덕동', lat: 35.8640, lng: 128.6010, approx: true,
-    desc: '삼덕동 주택을 개조한 카페 겸 가구 쇼룸으로 매체에 소개된 곳입니다.',
-    menu: '커피', tags: ['삼덕동', '인테리어'],
-    a: [8, 4, 7, 4, 6, 3] },
-  { id: 'sundance', name: '선댄스팜', cat: 'cafe', area: '삼덕·대봉동',
-    addr: '대구 중구 삼덕동 인근', lat: 35.8610, lng: 128.6040, approx: true,
-    desc: '삼덕동 방향에 있는 브런치 카페로 소개됩니다.',
-    menu: '브런치', tags: ['브런치'],
-    a: [8, 5, 8, 5, 6, 4] },
   { id: 'rowster', name: '라우스터프 삼덕점', cat: 'cafe', area: '삼덕동(중구)',
     addr: '대구 중구 삼덕동', lat: 35.8635, lng: 128.6020, approx: true,
     desc: '삼덕동 2호점으로 소개된 로컬 카페입니다.',
@@ -150,11 +130,6 @@ window.PLACES = [
     a: [9, 6, 8, 5, 6, 4] },
 
   /* ---------- 소품샵·쇼핑 ---------- */
-  { id: 'monamhee', name: '모남희', cat: 'shop', area: '동덕로(중구)',
-    addr: '대구 중구 동덕로 84-6', lat: 35.8655, lng: 128.5985, approx: true,
-    desc: '키링으로 알려진 소품·식료품 숍. 와인, 굿즈, 식기류도 판매. 목~토 12:00~19:00 (2023년 매체 기준, 방문 전 확인).',
-    menu: '키링, 굿즈, 식료품', tags: ['소품샵', '키링'],
-    a: [9, 4, 7, 2, 3, 1] },
   { id: 'mulbineul', name: '물비늘', cat: 'shop', area: '중앙대로(중구)',
     addr: '대구 중구 중앙대로 455-2 2층 1호', lat: 35.8690, lng: 128.5925, approx: true,
     desc: '대구 소품숍 중 독특한 분위기로 소개된 곳. 수~일 12:00~19:00 (2023년 매체 기준, 확인 필요).',
@@ -165,16 +140,6 @@ window.PLACES = [
     desc: '의류, 포스터 액자, LP, 드립백 등을 파는 라이프스타일 편집숍. 인근 소품숍보다 일찍 여는 편이라 첫 코스로 추천됩니다.',
     menu: '포스터, LP, 드립백', tags: ['편집숍'],
     a: [9, 5, 8, 3, 4, 2] },
-  { id: 'kojanta', name: '코잔타', cat: 'shop', area: '공평로(중구)',
-    addr: '대구 중구 공평로 85 3층', lat: 35.8680, lng: 128.5975, approx: true,
-    desc: '자체 제작 의류와 소품, 테이블웨어, 향 제품을 감각적으로 진열한 숍입니다.',
-    menu: '의류, 테이블웨어, 향', tags: ['소품샵'],
-    a: [8, 3, 8, 3, 4, 2] },
-  { id: 'lilisun', name: '리리선', cat: 'shop', area: '국채보상로(중구)',
-    addr: '대구 중구 국채보상로 625', lat: 35.8665, lng: 128.5960, approx: true,
-    desc: '빈티지 리바이스 데님, 디자인 서적, 글라스웨어를 다루는 빈티지 편집숍.',
-    menu: '빈티지 의류, 서적', tags: ['빈티지'],
-    a: [8, 6, 6, 5, 3, 2] },
   { id: 'floorplan', name: '플로어플랜', cat: 'shop', area: '서성로(중구)',
     addr: '대구 중구 서성로16길 78', lat: 35.8650, lng: 128.5840, approx: true,
     desc: '빈티지 가구 전문점. 워크인 방문이 가능하다고 소개됩니다.',
@@ -216,7 +181,7 @@ window.PLACES = [
 
 window.COURSES = [
   { id: 'c1', title: '소품샵 + 카페 반나절', desc: '오전에 소품샵을 돌고 오후에 봉리단길 카페로 마무리합니다.',
-    stops: ['holiday', 'mulbineul', 'kojanta', 'monamhee', 'bongri'] },
+    stops: ['holiday', 'mulbineul', 'floorplan', 'bongri'] },
   { id: 'c2', title: '도심 먹방 코스', desc: '빵집 → 골목 산책 → 저녁은 막창.',
     stops: ['dongseong', 'samsong', 'geundae', 'maksamga'] },
   { id: 'c3', title: '수성못 힐링 코스', desc: '호수 산책 후 디저트, 저녁은 들안길에서.',
@@ -241,10 +206,8 @@ window.TASTES = [
 /* 영업시간/휴무 (출처가 있는 것만 기재. 없으면 앱에서 '카카오맵·네이버에서 확인'으로 안내) */
 window.HOURS = {
   mongryeon: '11:00~20:00 · 월요일 휴무 (트래비 기사 기준)',
-  monamhee: '목~토 12:00~19:00 (2023년 GQ 기사 기준, 변동 가능)',
   mulbineul: '수~일 12:00~19:00 (2023년 GQ 기사 기준, 변동 가능)',
   holiday: '인근 소품숍(정오 오픈)보다 30분 일찍 여는 것으로 소개됨 (마리끌레르 기사)',
-  dossi: '매일 09:00~05:00 (맘맘 정보 기준)',
   seomun: '본시장 낮 시간대 · 첫째/셋째 일요일 휴무 / 야시장 금·토·일 저녁 (식신 안내)',
   dongseong: '점포별로 상이',
   suseongmot: '상시 개방',
@@ -259,6 +222,7 @@ window.PHOTOS = { silla: 'img/silla.jpg' };
 /* 카카오맵(MCP) 조회 결과로 확인한 좌표와 예식장(퀸벨호텔웨딩 출발) 대중교통 소요
    [lat, lng, 거리km(없으면 null), 소요분]  — 조회일 2026-12-08, 교통상황·시간대에 따라 달라집니다. */
 window.KAKAO = {
+  bongri: [35.8561414244795, 128.602046754189, 10.8, 39, 'http://place.map.kakao.com/27445747'],
   silla: [35.86932347300189, 128.59424886001116, 8.0, 26, 'http://place.map.kakao.com/15380037'],
   maksamga: [35.8732557974537, 128.598404324556, 7.7, 30, 'http://place.map.kakao.com/1057094653'],
   dongin: [35.8711279887378, 128.60504217131, 7.0, 31],
@@ -284,4 +248,4 @@ window.KAKAO = {
   eworld: [35.854058035646204, 128.56471366934585, 12.2, 49]
 };
 /* 카카오맵 검색에서 찾지 못한 곳 (폐업·이전·상호 변경 가능성). 좌표는 대략값이며 카드에 경고가 표시됩니다. */
-window.UNVERIFIED = ['dossi', 'annoying', 'lit', 'sundance', 'monamhee', 'kojanta', 'lilisun', 'bongri'];
+window.UNVERIFIED = [];

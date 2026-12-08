@@ -56,6 +56,9 @@
     return '<div style="padding:6px 8px;max-width:220px"><b>' + esc(p.name) + '</b><br><span style="font-size:12px;color:#777">' + esc(p.addr) + '</span></div>';
   }
   function pinHtml(color, label, cls) {
+    if (cls === 'venue') {
+      return '<div class="pin-heart" title="' + esc(V.name) + '"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 2.8 4.5 6.4 4.5c2 0 3.9 1 5.6 3 1.7-2 3.6-3 5.6-3 3.6 0 5.5 3.7 4 7.2C19.500 16.400 12 21 12 21z" fill="#ff5fa2" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>';
+    }
     return '<div class="pin ' + (cls || '') + '" style="background:' + color + '"><span>' + label + '</span></div>';
   }
 
@@ -68,7 +71,7 @@
     var iw = new nm.InfoWindow({ borderWidth: 1, anchorSkew: true });
     function ll(pt) { return new nm.LatLng(pt[0], pt[1]); }
     if (hasVenue) {
-      var vm = new nm.Marker({ position: ll(venuePt()), map: map, icon: { content: pinHtml('#e0a800', '예', 'venue'), anchor: new nm.Point(16, 32) } });
+      var vm = new nm.Marker({ position: ll(venuePt()), map: map, icon: { content: pinHtml('#e0a800', '예', 'venue'), anchor: new nm.Point(17, 30) } });
       nm.Event.addListener(vm, 'click', function () { iw.setContent('<div style="padding:6px 8px"><b>' + esc(V.name) + '</b><br><span style="font-size:12px;color:#777">' + esc(V.address) + '</span></div>'); iw.open(map, vm); });
     }
     return {
@@ -285,6 +288,12 @@
   /* ---------- 홈 (대시보드) ---------- */
   function avgScore(p) { return p.a.reduce(function (x, y) { return x + y; }, 0) / p.a.length; }
 
+  /* 카카오지하철은 공식 앱 실행 주소가 공개돼 있지 않아 스토어 페이지로 연결합니다(설치돼 있으면 '열기'). */
+  function subwayUrl() {
+    return /iPhone|iPad|iPod/i.test(navigator.userAgent)
+      ? 'https://apps.apple.com/kr/app/id1095533900'
+      : 'https://play.google.com/store/apps/details?id=com.kakao.subway';
+  }
   function renderHome() {
     var d0 = new Date(CFG.date), diff = Math.ceil((d0 - new Date()) / 86400000);
     var days = ['일', '월', '화', '수', '목', '금', '토'];
@@ -298,8 +307,8 @@
     var to = 'https://map.kakao.com/link/to/' + encodeURIComponent(V.name) + ',' + V.lat + ',' + V.lng;
     var h = '<a class="btn primary" href="' + to + '" target="_blank" rel="noopener">카카오맵 길찾기</a>' +
             '<a class="btn" href="https://map.naver.com/p/search/' + q + '" target="_blank" rel="noopener">네이버</a>' +
-            '<a class="btn" href="tmap://search?name=' + q + '">T맵</a>';
-    if (V.phone) h += '<a class="btn" href="tel:' + esc(V.phone) + '">전화</a>';
+            '<a class="btn" href="tmap://search?name=' + q + '">T맵</a>' +
+            '<a class="btn" href="' + subwayUrl() + '" target="_blank" rel="noopener">카카오지하철</a>';
     $('quick').innerHTML = h;
 
     setHowto('train');
