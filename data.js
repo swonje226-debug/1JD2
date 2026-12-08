@@ -18,7 +18,7 @@ window.CONFIG = {
   naverKey: '',
   /* 카카오맵 JavaScript SDK: 카카오디벨로퍼스 > 앱 > 플랫폼 키 > JavaScript 키를 넣으세요.
      (카카오맵 [사용 설정] ON, JavaScript SDK 도메인 등록 필요) 키가 있으면 카카오맵이 최우선으로 쓰입니다. */
-  kakaoKey: '',
+  kakaoKey: 'a7e74070683d3c85504dde58c1eb62d7',
   venue: {
     name: '대구 퀸벨호텔',
     address: '대구 동구 동촌로 200 (방촌동 1060-1)',
