@@ -382,8 +382,19 @@
   function render(fit) {
     var list = filtered();
     $('listTitle').textContent = list.length + '곳';
-    $('list').innerHTML = list.length ? list.map(function (p, i) { return pcard(p, i + 1); }).join('') : '<p class="empty">조건에 맞는 곳이 없어요.</p>';
-    $('list').scrollLeft = 0;
+    var all = !state.cat || state.cat === 'all';
+    if (!list.length) {
+      $('list').innerHTML = '<p class="empty">조건에 맞는 곳이 없어요.</p>';
+    } else if (all) {
+      $('list').innerHTML = Object.keys(CATS).map(function (k) {
+        var items = list.filter(function (p) { return p.cat === k; });
+        if (!items.length) return '';
+        return '<section class="tier"><h3 class="tier-h" style="--c:' + CATS[k].color + '">' + CATS[k].label + ' <small>' + items.length + '</small></h3>' +
+          '<div class="carousel">' + items.map(function (p, i) { return pcard(p, i + 1); }).join('') + '</div></section>';
+      }).join('');
+    } else {
+      $('list').innerHTML = '<div class="carousel">' + list.map(function (p, i) { return pcard(p, i + 1); }).join('') + '</div>';
+    }
     if (A) {
       A.setMarkers(list, function (p) { openModal(p.id); });
       if (fit) {
