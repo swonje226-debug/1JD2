@@ -76,7 +76,8 @@ main { padding: 12px 14px 8px; }
 .filters.three { grid-template-columns: 1fr 1fr 1.3fr; }
 select, .search { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
 .search { margin-bottom: 8px; }
-#map { height: 38vh; min-height: 260px; border-radius: 16px; border: 1px solid var(--line); overflow: hidden; z-index: 0; }
+.mapdock .search { margin-bottom: 6px; }
+#map { height: 28vh; min-height: 200px; border-radius: 16px; border: 1px solid var(--line); overflow: hidden; z-index: 0; }
 .map-credit { margin: 4px 2px 0; font-size: 11px; color: var(--muted); }
 
 .pin { width: 26px; height: 26px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
@@ -137,3 +138,16 @@ select, .search { width: 100%; min-height: 44px; padding: 0 12px; border: 1px so
 .tier-h::before { content: ''; width: 4px; height: 16px; border-radius: 2px; background: var(--c); }
 .tier-h small { color: var(--muted); font-size: 12px; font-weight: 500; }
 #list > .carousel { margin-top: 2px; }
+
+/* 지도 탭: 필터+지도를 상단에 고정, 카드 목록만 스크롤 */
+.mapdock { position: sticky; top: var(--topH, 58px); z-index: 40; background: var(--bg, #f6f2ec); padding: 6px 0 4px; margin: 0 -14px; padding-left: 14px; padding-right: 14px; }
+.mapdock .filters { margin-bottom: 8px; }
+.mapdock .map-credit { margin: 4px 0 0; font-size: 11px; }
+
+/* 홈: 대구 10미 광고형 자동 흐름(오른쪽 → 왼쪽) */
+.marquee { overflow: hidden; margin: 0 -14px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.marquee-track { display: flex; gap: 8px; width: max-content; padding: 2px 0 6px; animation: marq 28s linear infinite; }
+.marquee-track .chip { flex: none; padding: 9px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.marquee:active .marquee-track { animation-play-state: paused; }
+@keyframes marq { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 4px)); } }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } .marquee { overflow-x: auto; } }

@@ -66,13 +66,15 @@
       <div class="hscroll" id="courseScroll"></div>
 
       <h2 class="sec">대구 10미</h2>
-      <div class="hscroll chips" id="tasteChips"></div>
+      <div class="marquee" id="tasteMarquee"><div class="marquee-track" id="tasteChips"></div></div>
 
       <p class="foot">공개 후기 기준 정리 · 영업시간은 방문 전 확인해 주세요</p>
     </section>
 
     <!-- 지도 -->
     <section class="view" id="v-map" hidden>
+      <div class="mapdock" id="mapdock">
+      <input id="q" class="search" type="search" placeholder="검색 (막창, 카페, 삼덕동)" aria-label="검색">
       <div class="filters">
         <select id="selCat" aria-label="항목"></select>
         <select id="selSort" aria-label="정렬">
@@ -81,9 +83,9 @@
           <option value="user">내 위치 가까운 순</option>
         </select>
       </div>
-      <input id="q" class="search" type="search" placeholder="검색 (막창, 카페, 삼덕동)" aria-label="검색">
       <div id="map" role="application" aria-label="대구 지도"></div>
       <p class="map-credit"><span id="mapNote"></span> <span id="mapCredit"></span></p>
+      </div>
       <h2 class="sec"><span id="listTitle"></span></h2>
       <div id="list"></div>
     </section>

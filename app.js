@@ -319,7 +319,8 @@
       return '<button class="ccard" data-course="' + c.id + '" type="button"><b>' + esc(c.title) + '</b><span>' + c.stops.length + '곳 · 지도로 보기</span></button>';
     }).join('');
 
-    $('tasteChips').innerHTML = TASTES.map(function (t) { return '<span class="chip" title="' + esc(t.note) + '">' + esc(t.name) + '</span>'; }).join('');
+    var chips = TASTES.map(function (t) { return '<span class="chip" title="' + esc(t.note) + '">' + esc(t.name) + '</span>'; }).join('');
+    $('tasteChips').innerHTML = chips + chips;
     updateFavCount();
   }
   function setHowto(k) {
@@ -379,7 +380,20 @@
     else if (state.sort === 'user' && state.user) res.sort(function (a, b) { return dist(state.user, [a.lat, a.lng]) - dist(state.user, [b.lat, b.lng]); });
     return res;
   }
+  function setTopH() {
+    var t = document.querySelector('.top');
+    if (t) document.documentElement.style.setProperty('--topH', t.offsetHeight + 'px');
+  }
+  window.addEventListener('resize', setTopH);
+  function setTopH() {
+    var t = document.querySelector('.top');
+    if (t) document.documentElement.style.setProperty('--topH', t.offsetHeight + 'px');
+  }
+  window.addEventListener('resize', setTopH);
+  setTopH();
+
   function render(fit) {
+    setTopH();
     var list = filtered();
     $('listTitle').textContent = list.length + '곳';
     var all = !state.cat || state.cat === 'all';
