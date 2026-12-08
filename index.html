@@ -2,140 +2,140 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#b5524a">
   <title>원제 ♥ 두희 결혼식 | 대구 하객 가이드</title>
-  <meta name="description" content="먼 길 오시는 하객분들을 위한 대구 맛집·카페·소품샵 지도 가이드">
+  <meta name="description" content="먼 길 오시는 하객분들을 위한 대구 맛집·카페·소품샵 가이드">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="app">
 
-<header class="hero">
-  <p class="hero-sub">저희 결혼식에 와주셔서 감사합니다</p>
-  <h1><span id="names"></span></h1>
-  <p class="hero-date" id="dateLabel"></p>
-  <p class="dday" id="dday"></p>
-  <p class="hero-desc">먼 길 오시는 분들을 위해 대구의 맛집, 카페, 소품샵을 모았습니다.<br>식사 한 끼, 커피 한 잔 하며 대구를 즐기고 가세요.</p>
-</header>
+  <header class="top">
+    <span class="brand">원제 &hearts; 두희</span>
+    <span class="pill" id="topDday"></span>
+  </header>
 
-<nav class="tabs" id="nav">
-  <a href="#info">예식·교통</a>
-  <a href="#map-section">지도</a>
-  <a href="#top10">Top 10</a>
-  <a href="#courses">추천 코스</a>
-  <a href="#pick">뭐 먹지</a>
-  <a href="#tastes">대구 10미</a>
-</nav>
-
-<main>
-  <section id="info" class="card">
-    <h2>예식 안내</h2>
-    <div class="info-grid">
-      <div>
-        <h3 id="venueName"></h3>
-        <p id="venueAddr"></p>
-        <p id="venueTime"></p>
-        <p id="venueParking"></p>
-        <div class="btn-row" id="venueLinks"></div>
+  <main>
+    <!-- 홈 -->
+    <section class="view" id="v-home">
+      <div class="hero">
+        <p class="eyebrow" id="heroDate"></p>
+        <h1 id="names"></h1>
+        <p class="hero-venue" id="heroVenue"></p>
+        <p class="big" id="dday"></p>
+        <div class="quick" id="quick"></div>
       </div>
-      <div>
-        <h3>오시는 길</h3>
-        <ul class="plain">
-          <li>지하철: 1호선 해안역에서 도보 약 4~5분으로 소개됩니다.</li>
-          <li>기차: 경부선 KTX/SRT는 동대구역 하차가 일반적이며, 동대구역에서 지하철 1호선(안심 방면)으로 이동하는 방법이 있습니다. 소요시간은 길찾기 앱에서 확인해 주세요.</li>
-          <li>6월 대구는 낮 기온이 높은 편이니 가벼운 옷차림과 양산을 추천합니다.</li>
-        </ul>
-        <div class="btn-row">
-          <a class="btn ghost" href="https://www.letskorail.com" target="_blank" rel="noopener">코레일 예매</a>
-          <a class="btn ghost" href="https://etk.srail.kr" target="_blank" rel="noopener">SRT 예매</a>
+
+      <div class="card">
+        <h2>어떻게 오세요?</h2>
+        <div class="seg">
+          <button type="button" data-howto="train" class="on">기차</button>
+          <button type="button" data-howto="car">자차</button>
+          <button type="button" data-howto="metro">지하철</button>
         </div>
-        <p class="weather" id="weather"></p>
+        <ul class="howto" id="howtoBody"></ul>
       </div>
-    </div>
-  </section>
 
-  <section id="map-section" class="card">
-    <h2>대구 지도</h2>
-    <div class="controls">
-      <label class="field">항목
-        <select id="selCat"></select>
-      </label>
-      <label class="field">정렬
-        <select id="selSort">
+      <div class="grid2">
+        <div class="card mini" id="wxBox">
+          <span class="mini-label">지금 대구</span>
+          <b class="mini-val" id="wxTemp">-</b>
+          <span class="mini-sub" id="wxDesc"></span>
+        </div>
+        <div class="card mini" data-go="map" data-cat="fav" role="button" tabindex="0">
+          <span class="mini-label">즐겨찾기</span>
+          <b class="mini-val" id="favCount">0곳</b>
+          <span class="mini-sub">별표로 저장</span>
+        </div>
+      </div>
+
+      <h2 class="sec">바로가기</h2>
+      <div class="tiles" id="shortcuts"></div>
+
+      <button class="btn big-btn" id="pickBtn" type="button">오늘 뭐 먹지? 맛집 뽑기</button>
+
+      <h2 class="sec">예식장에서 가까운 곳</h2>
+      <div class="rows" id="nearList"></div>
+
+      <h2 class="sec">하객 인기 Top 3 <button class="link" data-go="top" type="button">더보기</button></h2>
+      <div class="rows" id="topPreview"></div>
+
+      <h2 class="sec">추천 코스 <button class="link" data-go="course" type="button">전체</button></h2>
+      <div class="hscroll" id="courseScroll"></div>
+
+      <h2 class="sec">대구 10미</h2>
+      <div class="hscroll chips" id="tasteChips"></div>
+
+      <p class="foot">공개 후기 기준 정리 · 영업시간은 방문 전 확인해 주세요</p>
+    </section>
+
+    <!-- 지도 -->
+    <section class="view" id="v-map" hidden>
+      <div class="filters">
+        <select id="selCat" aria-label="항목"></select>
+        <select id="selSort" aria-label="정렬">
           <option value="default">추천순</option>
-          <option value="venue">예식장에서 가까운 순</option>
-          <option value="user">내 위치에서 가까운 순</option>
+          <option value="venue">예식장 가까운 순</option>
+          <option value="user">내 위치 가까운 순</option>
         </select>
-      </label>
-      <label class="field grow">검색
-        <input id="q" type="search" placeholder="예: 막창, 카페, 삼덕동" aria-label="장소 검색">
-      </label>
-    </div>
-    <div id="map" role="application" aria-label="대구 지도"></div>
-    <p class="note" id="mapNote"></p>
-    <h3 class="list-title" id="listTitle"></h3>
-    <div id="list" class="list"></div>
-  </section>
+      </div>
+      <input id="q" class="search" type="search" placeholder="검색 (막창, 카페, 삼덕동)" aria-label="검색">
+      <div id="map" role="application" aria-label="대구 지도"></div>
+      <p class="map-credit"><span id="mapNote"></span> <span id="mapCredit"></span></p>
+      <h2 class="sec"><span id="listTitle"></span></h2>
+      <div class="rows" id="list"></div>
+    </section>
 
-  <section id="top10" class="card">
-    <h2>연령·성별 Top 10</h2>
-    <p class="note">공식 통계가 아니라, 공개 후기와 장소 특성을 바탕으로 신랑·신부가 정리한 추정 순위입니다.</p>
-    <div class="controls">
-      <label class="field">나이
-        <select id="selAge">
+    <!-- Top 10 -->
+    <section class="view" id="v-top" hidden>
+      <h2 class="sec">연령·성별 Top 10</h2>
+      <div class="filters three">
+        <select id="selAge" aria-label="나이">
           <option value="20">20대</option>
           <option value="30">30대</option>
-          <option value="40">40대 이상</option>
+          <option value="40">40대+</option>
         </select>
-      </label>
-      <label class="field">성별
-        <select id="selGender">
+        <select id="selGender" aria-label="성별">
           <option value="f">여성</option>
           <option value="m">남성</option>
         </select>
-      </label>
-      <label class="field">항목
-        <select id="selTopCat"></select>
-      </label>
+        <select id="selTopCat" aria-label="항목"></select>
+      </div>
+      <ol class="rows plain" id="topList"></ol>
+      <p class="foot">공식 통계가 아닌 신랑·신부의 추정 순위예요</p>
+    </section>
+
+    <!-- 코스 -->
+    <section class="view" id="v-course" hidden>
+      <h2 class="sec">추천 코스</h2>
+      <div id="courseList"></div>
+    </section>
+  </main>
+
+  <nav class="bottom" aria-label="메뉴">
+    <button type="button" data-go="home" class="on">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈
+    </button>
+    <button type="button" data-go="map">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>지도
+    </button>
+    <button type="button" data-go="top">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>Top10
+    </button>
+    <button type="button" data-go="course">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>코스
+    </button>
+  </nav>
+
+  <div id="modal" class="modal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <button class="close" id="mClose" type="button" aria-label="닫기">&times;</button>
+      <div id="mBody"></div>
     </div>
-    <ol class="top-list" id="topList"></ol>
-  </section>
-
-  <section id="courses" class="card">
-    <h2>추천 코스</h2>
-    <p class="note">코스를 누르면 지도에 동선이 표시됩니다.</p>
-    <div class="course-grid" id="courseGrid"></div>
-  </section>
-
-  <section id="pick" class="card">
-    <h2>오늘 뭐 먹지?</h2>
-    <p class="note">고르기 어려울 때 눌러보세요.</p>
-    <div class="btn-row">
-      <button class="btn" id="pickFood" type="button">맛집 뽑기</button>
-      <button class="btn" id="pickCafe" type="button">카페 뽑기</button>
-      <button class="btn" id="pickShop" type="button">소품샵 뽑기</button>
-    </div>
-    <div id="pickResult" class="pick-result" aria-live="polite"></div>
-  </section>
-
-  <section id="tastes" class="card">
-    <h2>대구 10미 (味)</h2>
-    <p class="note">대구를 대표하는 열 가지 음식으로 흔히 소개됩니다.</p>
-    <ul class="taste-grid" id="tasteGrid"></ul>
-  </section>
-</main>
-
-<div id="modal" class="modal" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-    <button class="close" id="mClose" type="button" aria-label="닫기">&times;</button>
-    <div id="mBody"></div>
   </div>
 </div>
-
-<footer>
-  <p>장소 정보는 카카오맵, 네이버 지도, 캐치테이블, 식신, 매체 기사 등 공개 정보를 참고해 정리했습니다. 순위·영업시간·휴무일은 수시로 바뀌므로 방문 전 확인해 주세요.</p>
-  <p id="mapCredit"></p>
-</footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="data.js"></script>
