@@ -233,29 +233,6 @@ window.TASTES = [
   { name: '복불고기', note: '복어를 매콤하게 구운 불고기' }
 ];
 
-/* 장소 검색어 보정(카카오 장소검색용). 없으면 "이름 대구"로 검색합니다. */
-window.QUERY = {
-  dongin: '동인동 찜갈비골목', seomun: '서문시장', dongseong: '동성로', bongri: '봉리단길',
-  kimkwangseok: '김광석다시그리기길', suseongmot: '수성못', geundae: '근대골목', apsan: '앞산전망대',
-  eworld: '이월드', deuran: '들안길 먹자골목', maru: '마루막창 수성구', subong: '수봉반점',
-  ilguk: '국일따로국밥', pocket: '카페 포켓 수성못', annoying: '어노잉 동성로', lit: 'LIT 삼덕동',
-  rowster: '라우스터프 삼덕', sundance: '선댄스팜', samsong: '삼송빵집 중앙로', gulliver: '걸리버막창'
-};
-
-/* 오픈 정보. 공개 기사·소개글 기준이라 바뀔 수 있습니다. 비어 있으면 카카오맵 링크로 안내합니다. */
-window.HOURS = {
-  mongryeon: '11:00~20:00 · 월요일 휴무 (매체 기준)',
-  monamhee: '목~토 12:00~19:00 (2023년 매체 기준)',
-  mulbineul: '수~일 12:00~19:00 (2023년 매체 기준)',
-  holiday: '인근 소품숍(보통 정오 오픈)보다 30분 일찍 연다고 소개됨',
-  seomun: '본시장은 낮 시간대, 첫째·셋째 일요일 휴무 안내 / 야시장은 금·토·일 저녁 (방문 전 확인)',
-  dossi: '매일 09:00~05:00 안내 (확인 필요)'
-};
-
-/* 사진: photos 폴더에 이미지를 넣고 아래처럼 적으면 카드 상세에 표시됩니다.
-   예) maksamga: ['photos/maksamga-1.jpg', 'photos/maksamga-2.jpg'] */
-window.PHOTOS = {};
-
 /* 영업시간/휴무 (출처가 있는 것만 기재. 없으면 앱에서 '카카오맵·네이버에서 확인'으로 안내) */
 window.HOURS = {
   mongryeon: '11:00~20:00 · 월요일 휴무 (트래비 기사 기준)',
@@ -269,7 +246,9 @@ window.HOURS = {
   kimkwangseok: '상시 개방 (야외 거리)'
 };
 
-/* 사진: 사용 허락된 이미지 주소를 넣으면 카드에 표시됩니다. 예) PHOTOS.mongryeon = 'img/mongryeon.jpg' */
+/* 사진: 사용 허락된 사진 파일을 img 폴더에 넣고 아래에 '장소id: 파일경로'로 적으면 카드·상세에 표시됩니다.
+   예)  window.PHOTOS = { mongryeon: 'img/mongryeon.jpg', maksamga: 'img/maksamga.jpg' };
+   장소 id는 PLACES 목록의 id 값입니다. 적지 않은 곳은 색 배경에 가게 이름이 표시됩니다. */
 window.PHOTOS = {};
 
 /* 카카오맵(MCP) 조회 결과로 확인한 좌표와 예식장(퀸벨호텔웨딩 출발) 대중교통 소요

@@ -337,6 +337,25 @@
       .catch(function () { $('wxBox').hidden = true; });
   }
 
+  /* ---------- 사진: data.js의 PHOTOS[id]가 있으면 표시, 없으면 색 배경 ---------- */
+  function photoHtml(p, cls) {
+    var c = CATS[p.cat].color;
+    var src = PHOTOS[p.id];
+    return '<div class="' + cls + '" style="background:linear-gradient(135deg,' + c + 'dd,' + c + '66)">' +
+      '<span class="ph-name">' + esc(cleanName(p)) + '</span>' +
+      (src ? '<img src="' + esc(src) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</div>';
+  }
+  function pcard(p, rank) {
+    var fav = favs.indexOf(p.id) >= 0;
+    var sub = p.menu + (p.min ? ' · 예식장에서 ' + minText(p.min) : '');
+    return '<article class="pc" data-open="' + p.id + '" tabindex="0" role="button">' +
+      photoHtml(p, 'pc-photo') +
+      '<span class="pc-rank">' + rank + '</span>' +
+      '<button class="fav pc-fav' + (fav ? ' on' : '') + '" data-fav="' + p.id + '" aria-label="즐겨찾기" type="button">\u2605</button>' +
+      '<b class="pc-name">' + esc(p.name) + (p.unverified ? ' <i class="unv">미확인</i>' : '') + '</b>' +
+      '<span class="pc-sub">' + esc(sub) + '</span></article>';
+  }
+
   /* ---------- 목록 행 ---------- */
   function row(p, rank) {
     var fav = favs.indexOf(p.id) >= 0;
@@ -363,7 +382,8 @@
   function render(fit) {
     var list = filtered();
     $('listTitle').textContent = list.length + '곳';
-    $('list').innerHTML = list.length ? list.map(function (p, i) { return row(p, i + 1); }).join('') : '<p class="empty">조건에 맞는 곳이 없어요.</p>';
+    $('list').innerHTML = list.length ? list.map(function (p, i) { return pcard(p, i + 1); }).join('') : '<p class="empty">조건에 맞는 곳이 없어요.</p>';
+    $('list').scrollLeft = 0;
     if (A) {
       A.setMarkers(list, function (p) { openModal(p.id); });
       if (fit) {
@@ -379,9 +399,7 @@
     var p = byId(id); if (!p) return;
     state.current = id;
     var c = CATS[p.cat].color;
-    var photo = PHOTOS[id]
-      ? '<img class="photo" src="' + esc(PHOTOS[id]) + '" alt="" onerror="this.style.display=\'none\'">'
-      : '<div class="photo ph" style="background:linear-gradient(135deg,' + c + 'dd,' + c + '66)"><span>' + esc(cleanName(p)) + '</span></div>';
+    var photo = photoHtml(p, 'photo');
     var fav = favs.indexOf(id) >= 0;
     var venueRow = p.min
       ? '<b>' + minText(p.min) + '</b>' + (p.km ? ' · ' + p.km + 'km' : '') + ' <span class="meta">대중교통 (카카오맵 기준)</span>'
